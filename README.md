@@ -149,11 +149,14 @@ The macOS archive is named `macosx.tgz`, but the Solar2D Simulator on a Mac only
 
 The Windows Simulator plugin (`plugin_opus.dll`) is linked against the Microsoft Visual C++ Runtime DLLs (`VCRUNTIME140.dll`, `MSVCP140.dll`). Without these libraries installed in the host OS, Solar2D Simulator will fail to load the plugin at runtime, causing build/simulation errors.
 
-To check and automatically install the required C++ dependencies on Windows, run the provided setup scripts:
-* PowerShell Script: [setup_dependencies.ps1](setup_dependencies.ps1)
-* Batch Script: [setup_dependencies.bat](setup_dependencies.bat)
+To check for the required C++ runtime and install what is missing, run the script (Python 3.8 or newer):
 
-Simply run `setup_dependencies.bat` to ensure your system has all required C++ runtime libraries.
+```bash
+python setup_dependencies.py          # check and install
+python setup_dependencies.py --check  # check only
+```
+
+On Windows you can also double-click [setup_dependencies.bat](setup_dependencies.bat), which runs the same script. macOS and Linux do not need this step.
 
 ---
 
