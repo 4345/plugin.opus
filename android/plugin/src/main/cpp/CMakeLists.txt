@@ -24,6 +24,10 @@ set(OPUS_SRC "${CMAKE_CURRENT_SOURCE_DIR}/../../../../../opus-1.6.1")
 if(NOT EXISTS "${OPUS_SRC}/CMakeLists.txt")
     message(FATAL_ERROR "Opus sources not found in ${OPUS_SRC}: run 'python tools/poluchit_opus.py' from the repository root")
 endif()
+# Проверки Opus вписывают в библиотеку __FILE__: без замены в опубликованный архив
+# попали бы полные пути сборочной машины вместе с именем пользователя.
+get_filename_component(REPO_ROOT "${OPUS_SRC}/.." REALPATH)
+add_compile_options("-ffile-prefix-map=${REPO_ROOT}/=")
 add_subdirectory("${OPUS_SRC}" opus)
 
 # Create the JNI wrapper library (statically links libopus.a)
