@@ -31,3 +31,14 @@ add_library(plugin_opus SHARED plugin_opus.cpp)
 
 # Link JNI library with opus and Android logging libraries
 target_link_libraries(plugin_opus opus log)
+
+# 16 KB memory pages (Android 15+, required by Google Play): 64-bit libraries must be
+# aligned to 16 KB. NDK r28+ does it by default; r27 and older, including the default
+# NDK of this Android Gradle plugin, align to 4 KB. Both flags are the ones from
+# https://developer.android.com/guide/practices/page-sizes
+# tools/sobrat_android_tgz.py refuses to pack a library that is not aligned.
+if(ANDROID_ABI STREQUAL "arm64-v8a" OR ANDROID_ABI STREQUAL "x86_64")
+    target_link_options(plugin_opus PRIVATE
+        "-Wl,-z,max-page-size=16384"
+        "-Wl,-z,common-page-size=16384")
+endif()

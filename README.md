@@ -204,6 +204,8 @@ python tools/sobrat_android_tgz.py
 
 `assembleRelease` produces `android/plugin/build/outputs/aar/plugin-release.aar`. `sobrat_android_tgz.py` turns it into `plugins_tgz/android.tgz`: `plugin.opus.jar` (the classes plus `lib/<abi>/libplugin_opus.so` for all four ABIs), `metadata.lua` and `resources/package.txt` from `plugin.opus/android/`. For testing with a local Solar2D build, `./gradlew :plugin:deployToLocalSolar2DRepo` puts the AAR into the local `Solar2DPlugins` directory.
 
+The 64-bit libraries are linked for 16 KB memory pages (required by Google Play for Android 15+) with any NDK version; `sobrat_android_tgz.py` refuses to pack a library that is not aligned. To check an existing archive: `python tools/sobrat_android_tgz.py --proverit`.
+
 ### iOS and iOS Simulator
 
 Requirements: macOS with Xcode and Solar2D Native (`~/Library/Application Support/Corona/Native`). Verified with Xcode 27, which accepts deployment targets from iOS 15.0 and macOS 12.0 — the projects use exactly these minimums.
